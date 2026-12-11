@@ -59,7 +59,7 @@ SHAP_BACKGROUND_ROWS = 200
 
 MODELS = {
     "Logistic Regression": LogisticRegression(
-        max_iter=2000, class_weight="balanced", random_state=RANDOM_STATE, n_jobs=None
+        max_iter=2000, class_weight="balanced", random_state=RANDOM_STATE
     ),
     "Decision Tree": DecisionTreeClassifier(
         max_depth=None, class_weight="balanced", random_state=RANDOM_STATE
