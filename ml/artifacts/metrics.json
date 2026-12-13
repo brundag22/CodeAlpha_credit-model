@@ -1,0 +1,209 @@
+{
+  "best_model": "Logistic Regression",
+  "target": "creditworthy",
+  "feature_columns": [
+    "annual_income",
+    "total_debt",
+    "payment_history_score",
+    "late_payments_30d",
+    "late_payments_60d",
+    "late_payments_90d",
+    "credit_utilization",
+    "credit_history_years",
+    "open_credit_lines",
+    "employment_years",
+    "loan_amount",
+    "loan_purpose",
+    "home_ownership",
+    "age"
+  ],
+  "processed_feature_names": [
+    "annual_income",
+    "total_debt",
+    "payment_history_score",
+    "late_payments_30d",
+    "late_payments_60d",
+    "late_payments_90d",
+    "credit_utilization",
+    "credit_history_years",
+    "open_credit_lines",
+    "employment_years",
+    "loan_amount",
+    "age",
+    "debt_to_income_ratio",
+    "loan_to_income_ratio",
+    "delinquency_severity_index",
+    "credit_age_ratio",
+    "loan_purpose_Auto",
+    "loan_purpose_Business",
+    "loan_purpose_Debt Consolidation",
+    "loan_purpose_Education",
+    "loan_purpose_Home Improvement",
+    "loan_purpose_Medical",
+    "loan_purpose_Other",
+    "loan_purpose_Vacation",
+    "home_ownership_Mortgage",
+    "home_ownership_Own",
+    "home_ownership_Rent"
+  ],
+  "train_rows": 8000,
+  "test_rows": 2000,
+  "models": {
+    "Logistic Regression": {
+      "precision": 0.3792,
+      "recall": 0.5543,
+      "f1_score": 0.4503,
+      "roc_auc": 0.558,
+      "accuracy": 0.5325,
+      "confusion_matrix": [
+        [
+          682,
+          627
+        ],
+        [
+          308,
+          383
+        ]
+      ],
+      "cross_validation": {
+        "test_accuracy": {
+          "mean": 0.5513,
+          "std": 0.022
+        },
+        "test_precision": {
+          "mean": 0.4003,
+          "std": 0.0201
+        },
+        "test_recall": {
+          "mean": 0.5975,
+          "std": 0.0288
+        },
+        "test_f1": {
+          "mean": 0.4793,
+          "std": 0.023
+        },
+        "test_roc_auc": {
+          "mean": 0.5934,
+          "std": 0.0206
+        }
+      }
+    },
+    "Decision Tree": {
+      "precision": 0.3569,
+      "recall": 0.4313,
+      "f1_score": 0.3906,
+      "roc_auc": 0.5105,
+      "accuracy": 0.535,
+      "confusion_matrix": [
+        [
+          772,
+          537
+        ],
+        [
+          393,
+          298
+        ]
+      ],
+      "cross_validation": {
+        "test_accuracy": {
+          "mean": 0.5396,
+          "std": 0.0048
+        },
+        "test_precision": {
+          "mean": 0.3531,
+          "std": 0.0065
+        },
+        "test_recall": {
+          "mean": 0.3996,
+          "std": 0.0213
+        },
+        "test_f1": {
+          "mean": 0.3748,
+          "std": 0.0126
+        },
+        "test_roc_auc": {
+          "mean": 0.5066,
+          "std": 0.0059
+        }
+      }
+    },
+    "Random Forest": {
+      "precision": 0.3769,
+      "recall": 0.2504,
+      "f1_score": 0.3009,
+      "roc_auc": 0.5466,
+      "accuracy": 0.598,
+      "confusion_matrix": [
+        [
+          1023,
+          286
+        ],
+        [
+          518,
+          173
+        ]
+      ],
+      "cross_validation": {
+        "test_accuracy": {
+          "mean": 0.6089,
+          "std": 0.0097
+        },
+        "test_precision": {
+          "mean": 0.4014,
+          "std": 0.0123
+        },
+        "test_recall": {
+          "mean": 0.2651,
+          "std": 0.0194
+        },
+        "test_f1": {
+          "mean": 0.3187,
+          "std": 0.0121
+        },
+        "test_roc_auc": {
+          "mean": 0.564,
+          "std": 0.0084
+        }
+      }
+    },
+    "XGBoost": {
+      "precision": 0.3777,
+      "recall": 0.2055,
+      "f1_score": 0.2662,
+      "roc_auc": 0.536,
+      "accuracy": 0.6085,
+      "confusion_matrix": [
+        [
+          1075,
+          234
+        ],
+        [
+          549,
+          142
+        ]
+      ],
+      "cross_validation": {
+        "test_accuracy": {
+          "mean": 0.6106,
+          "std": 0.0128
+        },
+        "test_precision": {
+          "mean": 0.3914,
+          "std": 0.0264
+        },
+        "test_recall": {
+          "mean": 0.2253,
+          "std": 0.0167
+        },
+        "test_f1": {
+          "mean": 0.2856,
+          "std": 0.0174
+        },
+        "test_roc_auc": {
+          "mean": 0.5569,
+          "std": 0.0101
+        }
+      }
+    }
+  }
+}

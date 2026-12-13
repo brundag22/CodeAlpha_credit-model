@@ -83,6 +83,8 @@ class OutlierClipper(OneToOneFeatureMixin, TransformerMixin, BaseEstimator):
 
     def fit(self, X: pd.DataFrame, y=None) -> "OutlierClipper":
         X = pd.DataFrame(X)
+        self.n_features_in_: int = X.shape[1]
+        self.feature_names_in_: np.ndarray = np.asarray(X.columns, dtype=object)
         for col in X.columns:
             lo = X[col].quantile(self.lower)
             hi = X[col].quantile(self.upper)
@@ -165,5 +167,5 @@ def build_full_preprocessor() -> Pipeline:
         ("feature_engineer", FeatureEngineer()),
         ("column_transformer", column_transformer),
     ])
-    full.set_output(transform="pandas")
+    # full.set_output(transform="pandas")
     return full

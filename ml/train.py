@@ -37,6 +37,7 @@ import shap
 
 import data_loader as dl
 from preprocess import (
+    FeatureEngineer,
     build_full_preprocessor,
     build_preprocessor,
     get_processed_feature_names,
@@ -106,9 +107,11 @@ def build_training_pipeline(model) -> ImbPipeline:
     SMOTE is applied only on training folds during cross-validation and on the
     training split during fitting, never on held-out test data.
     """
-    preprocessor = build_full_preprocessor()
+    column_transformer = build_preprocessor()
+    column_transformer.set_output(transform="pandas")
     return ImbPipeline([
-        ("preprocessing", preprocessor),
+        ("feature_engineer", FeatureEngineer()),
+        ("column_transformer", column_transformer),
         ("smote", SMOTE(random_state=RANDOM_STATE, k_neighbors=5)),
         ("clf", model),
     ])
