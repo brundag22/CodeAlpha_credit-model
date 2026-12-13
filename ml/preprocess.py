@@ -18,7 +18,7 @@ from typing import Tuple
 
 import numpy as np
 import pandas as pd
-from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.base import BaseEstimator, OneToOneFeatureMixin, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
@@ -73,7 +73,7 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
         return df
 
 
-class OutlierClipper(BaseEstimator, TransformerMixin):
+class OutlierClipper(OneToOneFeatureMixin, TransformerMixin, BaseEstimator):
     """Clips numeric outliers to the 1st/99th percentile observed at fit time."""
 
     def __init__(self, lower: float = 0.01, upper: float = 0.99):
