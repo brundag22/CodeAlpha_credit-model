@@ -222,23 +222,37 @@ def _extract_shap_factors(
     processed_input: pd.DataFrame, shap_values: np.ndarray
 ) -> List[ShapFactor]:
     """Return top-5 SHAP drivers for a single applicant."""
-    # shap.Explainer returns values shaped (1, n_features) for binary output,
-    # or (1, n_features, 2) / a list in older/shap-model-specific cases.
-    values = np.asarray(shap_values)
+    # SHAP versions/explainers can return an Explanation, a list, or arrays
+    # shaped (1, n_features), (1, n_features, 2), or (2, 1, n_features).
+    # Normalize all supported forms to one numeric scalar per feature.
+    raw_values = getattr(shap_values, "values", shap_values)
+    values = np.asarray(raw_values)
+    feature_count = len(processed_input.columns)
+
     if values.ndim == 3:
-        # Multi-class output -> take the positive class (index 1).
-        values = values[:, :, 1]
-    if values.ndim == 2:
-        values = values[0]  # single applicant -> (n_features,)
+        if values.shape[-1] == 2 and values.shape[1] == feature_count:
+            values = values[0, :, 1]
+        elif values.shape[0] == 2 and values.shape[2] == feature_count:
+            values = values[1, 0, :]
+        elif values.shape[0] == 1:
+            values = values[0]
+    elif values.ndim == 2:
+        if values.shape[0] == 2 and values.shape[1] == feature_count:
+            values = values[1]
+        else:
+            values = values[0]
+
+    values = np.asarray(values, dtype=float).reshape(-1)
+    if len(values) != feature_count:
+        raise ValueError(
+            f"Unexpected SHAP output shape {np.asarray(raw_values).shape}; "
+            f"expected {feature_count} feature contributions."
+        )
 
     feature_names = list(processed_input.columns)
-    if len(feature_names) != len(values):
-        feature_names = PROCESSED_FEATURE_NAMES or [
-            f"feature_{i}" for i in range(len(values))
-        ]
 
     contributions = list(zip(feature_names, values))
-    contributions.sort(key=lambda item: abs(item[1]), reverse=True)
+    contributions.sort(key=lambda item: float(np.abs(item[1])), reverse=True)
     top5 = contributions[:5]
 
     factors: List[ShapFactor] = []
