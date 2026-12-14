@@ -148,7 +148,7 @@ function StatCard({ label, value, color }) {
   return (
     <div className="bg-slate-800/40 rounded-xl p-4 border border-slate-700/30">
       <div className="text-xs text-slate-500 uppercase tracking-wider">{label}</div>
-      <div className="text-lg font-bold mt-1 {color}">{value}</div>
+      <div className={`text-lg font-bold mt-1 ${color}`}>{value}</div>
     </div>
   );
 }

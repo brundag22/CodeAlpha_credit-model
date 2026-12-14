@@ -86,7 +86,7 @@ export default function App() {
             <AlertCircleIcon className="w-5 h-5 shrink-0" />
             <span>{error}</span>
           </div>
-        </div>}
+        )}
 
         {activeTab === "assess" && (
           <div className="grid lg:grid-cols-12 gap-6">

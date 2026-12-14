@@ -48,7 +48,7 @@ export default function ShapChart({ factors }) {
               axisLine={false}
             />
             <YAxis dataKey="feature" tickLine={false} axisLine={false} width={110} />
-            <Tooltip content={<customTooltip />} />
+            <Tooltip content={customTooltip} />
             <Bar dataKey="shap_value" radius={[0, 4, 4, 0]} background={{ radius: [0, 4, 4, 0] }}>
               {data.map((entry, i) => (
                 <Cell key={`cell-${i}`} fill={entry.shap_value >= 0 ? "#10b981" : "#ef4444"} />
